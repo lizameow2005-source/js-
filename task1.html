@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1: Приветствие по времени суток</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Задание 1: Приветствие по времени суток</h1>
+            <p class="subtitle">Вариант 20</p>
+        </header>
+        
+        <div class="navigation">
+            <a href="index.html" class="back-link">← На главную</a>
+        </div>
+        
+        <main>
+            <div class="task-container">
+                <div class="task-description">
+                    <h2>Условие задачи</h2>
+                    <p>Создать HTML-страницу, которая при загрузке по разному в зависимости от времени суток приветствует пользователя (например, "доброе утро", "добрый день" или "добрый вечер"). Время, в которое следует говорить то или иное приветствие, выберите сами.</p>
+                </div>
+                
+                <div class="task-content">
+                    <div id="greeting-container">
+                        <p id="greeting-message" class="result" style="color: rgb(195, 43, 226); font-size: xx-large;">Загрузка...</p>
+                        <p id="current-time" class="result">Текущее время: загрузка...</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>Расписание приветствий:</h3>
+                        <ul>
+                            <li>Доброе утро: с 6:00 до 11:59</li>
+                            <li>Добрый день: с 12:00 до 17:59</li>
+                            <li>Добрый вечер: с 18:00 до 22:59</li>
+                            <li>Доброй ночи: с 23:00 до 5:59</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Выполнила студентка группы 3523Б1ПИ2 Петрова Елизавета</p>
+        </footer>
+    </div>
+    
+    <script>
+        let updateGreeting = function () {
+            let now = new Date();
+            let currentHour = now.getHours();
+            let formattedTime = now.toLocaleTimeString('ru-RU', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+
+            let greeting;
+            if (currentHour >= 6 && currentHour < 12)
+                greeting = "Доброе утро!";
+            else if (currentHour >= 12 && currentHour < 18)
+                greeting = "Добрый день!";
+            else if (currentHour >= 18 && currentHour < 23)
+                greeting = "Добрый вечер!";
+            else
+                greeting = "Доброй ночи!";
+            
+            
+            document.getElementById('greeting-message').textContent = greeting;
+            document.getElementById('current-time').textContent = `Текущее время: ${formattedTime}`;
+        }
+        
+        updateGreeting();
+        setInterval(updateGreeting, 60000);
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,213 @@
+/* Общие стили для всех страниц */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5d6ff;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+
+h1 {
+    color: #402c50;
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.subtitle {
+    color: #9374b1;
+    font-size: 20px;
+}
+
+main {
+    flex: 1; /*разрешает элементу растягиваться на все пространство*/
+}
+
+.tasks-grid {
+    display: grid;
+    gap: 25px; /*промежутки между элементами*/
+    margin-bottom: 40px;
+}
+
+.task-card {
+    background: rgba(251, 244, 255, 0.479);
+    border-radius: 10px;
+    padding: 25px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: block;
+    border: 1px solid #dbbedb;
+}
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.task-number {
+    text-align: center;
+    background-color: rgba(150, 100, 206, 0.562);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.task-card h3 {
+    color: #402c50;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.task-card p {
+    color: #503864;
+    font-size: 15px;
+}
+
+/* Стили для страниц с заданиями */
+.task-container {
+    max-width: 800px;
+    background: rgba(251, 244, 255, 0.479);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dbbedb;
+}
+
+.task-description {
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.task-description h2 {
+
+    color: black;
+}
+
+.task-description p {
+    color: black;
+}
+
+.info-box li{
+    margin: 10px;
+}
+
+/* Общие элементы форм и кнопок */
+.input-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    padding: 20px;
+    font-weight: 600;
+    color: black;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #805196;
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+    font-family: monospace;
+    border-radius: 6px;
+    border-color: #4a0a68;
+    max-width: 100%;
+    resize: vertical; /*нельзя изменять размер горизонтально*/
+}
+
+button {
+    background-color: #a171ad;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    border-color: #4a0a68;
+    font-size: 15px;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #5d4369;
+}
+
+.result {
+    padding: 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 20px;
+}
+
+.success {
+    color: #21e14e;
+}
+
+.error {
+    color: #ce192b;
+}
+
+.info {
+    color: #4a0a68;
+    font-size: xx-large;
+}
+
+/* Навигация */
+.navigation {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.back-link {
+    background-color: #b27dc2;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.back-link:hover {
+    background-color: #d299e4;
+}
+
+footer {
+    text-align: center;
+    padding-top: 20px;
+    color: #7f8c8d;
+    font-size: 14px;
+}

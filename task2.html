@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2: Баланс точек и заглавных букв</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Задание 2: Баланс точек и заглавных букв</h1>
+            <p class="subtitle">Вариант 20</p>
+        </header>
+        
+        <div class="navigation">
+            <a href="index.html" class="back-link">← На главную</a>
+        </div>
+        
+        <main>
+            <div class="task-container">
+                <div class="task-description">
+                    <h2>Условие задачи</h2>
+                    <p>Написать функцию, которая проверяет, что в строке, переданной в качестве аргумента, соблюдается баланс точек и заглавных букв. Функция возвращает строку "O'key" при соблюдении такого баланса, и "Error" в противном случае.</p>
+                    <p>Условие баланса: количество заглавных букв должно быть равно количеству точек в строке.</p>
+                </div>
+                
+                <div class="task-content">
+                    <div class="input-group">
+                        <label for="input-string">Введите строку для проверки:</label>
+                        <textarea id="input-string" placeholder="Введите текст здесь..."></textarea>
+                    </div>
+                    
+                    <button id="check-balance">Проверить баланс</button>
+                    
+                    <div id="result" class="result">Результат появится здесь</div>
+                    
+                    <div class="info-box">
+                        <h3>Примеры для тестирования:</h3>
+                        <ul>
+                            <li>Это тест. С двумя заглавными и двумя точками. → O'key (2 заглавных, 2 точки)</li>
+                            <li>это тест без заглавных и с одной точкой. → Error (0 заглавных, 1 точка)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Выполнила студентка группы 3523Б1ПИ2 Петрова Елизавета</p>
+        </footer>
+    </div>
+    <script>
+        let checkBalanceBtn = document.querySelector('#check-balance');
+        let inputString = document.querySelector('#input-string');
+        let resultDiv = document.querySelector('#result');
+
+        let checkBalance = function(str){
+            let upperCount = 0;
+            let upperCaseLetters = str.match(/[A-ZА-Я]/g);
+            if (upperCaseLetters !== null) {
+                upperCount = upperCaseLetters.length;
+            }
+
+            let dotCount = 0;
+            let dots = str.match(/\./g);
+            if (dots !== null) {
+                dotCount = dots.length;
+            }
+
+            if (upperCount == dotCount) {
+                return {
+                    status: "O'key",
+                    message: `Баланс соблюден: ${upperCount} заглавных букв и ${dotCount} точек`,
+                    isOk: true
+                };
+            } else {
+                return {
+                    status: "Error",
+                    message: `Баланс нарушен: ${upperCount} заглавных букв и ${dotCount} точек`,
+                    isOk: false
+                };
+            }
+        }
+
+        checkBalanceBtn.onclick = function() {
+            let text = inputString.value;
+            let result = checkBalance(text);
+            
+            resultDiv.textContent = result.status + ": " + result.message;
+            resultDiv.className = 'result';
+            
+            if (result.isOk === true) {
+                resultDiv.classList.add('success');
+            } else {
+                resultDiv.classList.add('error');
+            }
+        };
+    </script>
+
+</body>
+</html>
